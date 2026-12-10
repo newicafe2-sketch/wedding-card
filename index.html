@@ -291,6 +291,7 @@
             -webkit-text-fill-color: transparent;
         }
 
+        /* SCRATCH CARD + HIGHLIGHT ANIMATION */
         .scratch-section {
             margin: 22px 0;
         }
@@ -304,39 +305,100 @@
         .scratch-container {
             position: relative;
             width: 100%;
-            max-width: 310px;
-            height: 80px;
+            max-width: 320px;
+            height: 78px;
             margin: 0 auto;
             border-radius: 12px;
             overflow: hidden;
             border: 2px solid #ffd700;
             box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+            transition: box-shadow 0.4s ease, border-color 0.4s ease;
+        }
+
+        .scratch-container.revealed-glow {
+            border-color: #fff2a6;
+            animation: cardHighlightPulse 1.8s ease-in-out infinite alternate;
+        }
+
+        @keyframes cardHighlightPulse {
+            0% {
+                box-shadow: 0 0 16px rgba(255, 215, 0, 0.55), inset 0 0 10px rgba(255, 240, 150, 0.25);
+            }
+            100% {
+                box-shadow: 0 0 30px rgba(255, 215, 0, 0.95), 0 0 45px rgba(255, 180, 0, 0.45), inset 0 0 16px rgba(255, 250, 200, 0.45);
+            }
         }
 
         .scratch-reveal-text {
-            position: absolute;
-            top: 0;
-            left: 0;
+            position: relative;
             width: 100%;
             height: 100%;
-            background: linear-gradient(135deg, #1e1333, #331d4a);
+            background: linear-gradient(135deg, #24153d, #3c1e57);
             display: flex;
-            flex-direction: column;
             justify-content: center;
             align-items: center;
-            color: #ffd700;
             z-index: 1;
-            padding: 4px;
+            padding: 6px 10px;
+            overflow: hidden;
         }
 
-        .scratch-reveal-text .date-main {
-            font-size: 1rem;
+        /* Light sweep highlight bar */
+        .scratch-reveal-text::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -130%;
+            width: 65%;
+            height: 100%;
+            background: linear-gradient(
+                115deg,
+                transparent 0%,
+                rgba(255, 255, 255, 0.05) 35%,
+                rgba(255, 245, 170, 0.55) 50%,
+                rgba(255, 255, 255, 0.05) 65%,
+                transparent 100%
+            );
+            transform: skewX(-20deg);
+            pointer-events: none;
+            opacity: 0;
+        }
+
+        .scratch-container.revealed-glow .scratch-reveal-text::after {
+            opacity: 1;
+            animation: lightSweep 2.4s ease-in-out infinite;
+        }
+
+        @keyframes lightSweep {
+            0% { left: -130%; }
+            55%, 100% { left: 160%; }
+        }
+
+        .scratch-date-highlight {
+            position: relative;
+            z-index: 2;
+            font-size: 0.98rem;
             font-weight: 700;
+            color: #ffd700;
+            text-shadow: 0 0 8px rgba(255, 215, 0, 0.45);
+            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), color 0.45s ease, text-shadow 0.45s ease;
         }
 
-        .scratch-reveal-text .date-sub {
-            font-size: 0.76rem;
-            color: #fff;
+        .scratch-container.revealed-glow .scratch-date-highlight {
+            color: #fffbe0;
+            transform: scale(1.04);
+            text-shadow: 0 0 12px rgba(255, 215, 0, 0.95), 0 0 22px rgba(255, 190, 0, 0.7);
+            animation: textPopGlow 1.6s ease-in-out infinite alternate;
+        }
+
+        @keyframes textPopGlow {
+            0% {
+                transform: scale(1.02);
+                text-shadow: 0 0 10px rgba(255, 215, 0, 0.8);
+            }
+            100% {
+                transform: scale(1.06);
+                text-shadow: 0 0 18px rgba(255, 245, 170, 1), 0 0 28px rgba(255, 180, 0, 0.75);
+            }
         }
 
         #scratchCanvas {
@@ -345,10 +407,15 @@
             left: 0;
             width: 100%;
             height: 100%;
-            z-index: 2;
+            z-index: 3;
             cursor: pointer;
             touch-action: none;
-            transition: opacity 0.5s ease;
+            transition: opacity 0.55s ease;
+        }
+
+        #scratchCanvas.fade-scratch {
+            opacity: 0;
+            pointer-events: none;
         }
 
         .timer-title {
@@ -440,7 +507,6 @@
             font-weight: 600;
         }
 
-        /* KULSUM SPECIAL BADGE */
         .kulsum-box {
             background: linear-gradient(135deg, rgba(255, 215, 0, 0.14), rgba(255, 105, 180, 0.14));
             border: 1.5px dashed #ffd700;
@@ -511,7 +577,6 @@
             font-weight: 700;
         }
 
-        /* FIRM CARD */
         .firm-card {
             margin-top: 25px;
             padding: 18px 12px;
@@ -632,10 +697,9 @@
 
         <div class="scratch-section">
             <div class="scratch-instruction">✨ तारीख देखने के लिए कार्ड स्क्रैच करें ✨</div>
-            <div class="scratch-container">
+            <div class="scratch-container" id="scratchBox">
                 <div class="scratch-reveal-text">
-                    <span class="date-main">रविवार, 20 दिसंबर 2026</span>
-                    <span class="date-sub">10 रजब 1448 हि. | सुबह 11:15 बजे</span>
+                    <span class="scratch-date-highlight">20 दिसंबर 2026 रविवार सुबह 11:15 बजे</span>
                 </div>
                 <canvas id="scratchCanvas"></canvas>
             </div>
@@ -733,12 +797,14 @@
         animateBg();
 
         const scratchCanvas = document.getElementById('scratchCanvas');
+        const scratchBox = document.getElementById('scratchBox');
         const sCtx = scratchCanvas.getContext('2d');
         const container = scratchCanvas.parentElement;
 
         function initScratch() {
             scratchCanvas.width = container.offsetWidth;
             scratchCanvas.height = container.offsetHeight;
+            sCtx.globalCompositeOperation = 'source-over';
             sCtx.fillStyle = '#c0c0c0';
             sCtx.fillRect(0, 0, scratchCanvas.width, scratchCanvas.height);
             sCtx.fillStyle = '#333';
@@ -749,6 +815,26 @@
         initScratch();
 
         let isDrawing = false;
+        let isHighlighted = false;
+
+        function checkScratchHighlight() {
+            if (isHighlighted) return;
+            const imgData = sCtx.getImageData(0, 0, scratchCanvas.width, scratchCanvas.height).data;
+            let transparentPixels = 0;
+            const totalPixels = imgData.length / 4;
+
+            for (let i = 3; i < imgData.length; i += 16) {
+                if (imgData[i] < 128) transparentPixels++;
+            }
+
+            const scratchedRatio = (transparentPixels * 4) / totalPixels;
+            if (scratchedRatio > 0.28) {
+                isHighlighted = true;
+                scratchCanvas.classList.add('fade-scratch');
+                scratchBox.classList.add('revealed-glow');
+            }
+        }
+
         function scratch(e) {
             if (!isDrawing) return;
             const rect = scratchCanvas.getBoundingClientRect();
@@ -759,8 +845,10 @@
 
             sCtx.globalCompositeOperation = 'destination-out';
             sCtx.beginPath();
-            sCtx.arc(x, y, 20, 0, Math.PI * 2);
+            sCtx.arc(x, y, 22, 0, Math.PI * 2);
             sCtx.fill();
+
+            checkScratchHighlight();
         }
 
         scratchCanvas.addEventListener('mousedown', () => isDrawing = true);
