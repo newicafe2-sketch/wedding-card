@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>शादी का निमंत्रण | उजमा एवं जाकेर</title>
+    <title>शादी का निमंत्रण | नेहा एवं सैफोद्दीन</title>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Tiro+Devanagari+Hindi&family=Amiri&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
     <style>
@@ -20,7 +20,6 @@
             overflow-x: hidden;
         }
 
-        /* BACKGROUND DECORATIVE PATTERN */
         body::before {
             content: "";
             position: fixed;
@@ -36,7 +35,6 @@
             pointer-events: none;
         }
 
-        /* INTRO OVERLAY SCREEN ANIMATION */
         #introOverlay {
             position: fixed;
             top: 0;
@@ -212,7 +210,7 @@
         }
 
         .animated-name {
-            font-size: 2.5rem;
+            font-size: 2.3rem;
             font-weight: 700;
             display: inline-block;
             background: linear-gradient(45deg, #ffd700, #fff8dc, #d4af37, #ffe4b5);
@@ -225,7 +223,15 @@
             padding: 0 10px;
         }
 
-        .name-zaker {
+        .qual-text {
+            font-size: 0.9rem;
+            color: #ffe4b5;
+            font-weight: 600;
+            margin-top: -4px;
+            margin-bottom: 4px;
+        }
+
+        .name-saif {
             animation-delay: 0.5s, 0.5s;
         }
 
@@ -241,7 +247,7 @@
         .relation {
             font-size: 0.82rem;
             color: #ccc;
-            margin-top: -2px;
+            margin-top: 2px;
         }
 
         .and {
@@ -256,7 +262,7 @@
             font-size: 0.85rem;
             color: #ddd;
             margin: 18px 0;
-            line-height: 1.6;
+            line-height: 1.65;
         }
 
         .arjumand-card {
@@ -277,7 +283,7 @@
         }
 
         .arjumand-name {
-            font-size: 1.35rem;
+            font-size: 1.3rem;
             font-weight: 700;
             color: #ffffff;
             background: linear-gradient(45deg, #fff8dc, #ffd700, #ffffff);
@@ -285,7 +291,6 @@
             -webkit-text-fill-color: transparent;
         }
 
-        /* SCRATCH CARD */
         .scratch-section {
             margin: 22px 0;
         }
@@ -299,8 +304,8 @@
         .scratch-container {
             position: relative;
             width: 100%;
-            max-width: 290px;
-            height: 75px;
+            max-width: 310px;
+            height: 80px;
             margin: 0 auto;
             border-radius: 12px;
             overflow: hidden;
@@ -321,15 +326,16 @@
             align-items: center;
             color: #ffd700;
             z-index: 1;
+            padding: 4px;
         }
 
         .scratch-reveal-text .date-main {
-            font-size: 1.1rem;
+            font-size: 1rem;
             font-weight: 700;
         }
 
         .scratch-reveal-text .date-sub {
-            font-size: 0.78rem;
+            font-size: 0.76rem;
             color: #fff;
         }
 
@@ -380,27 +386,6 @@
             color: #aaa;
         }
 
-        .info-card {
-            background: rgba(255, 215, 0, 0.05);
-            padding: 16px 12px;
-            margin: 18px 0;
-            border-radius: 12px;
-            border: 1px solid rgba(212, 175, 55, 0.4);
-        }
-
-        .info-card h3 {
-            color: #ffd700;
-            font-size: 1.05rem;
-            margin-bottom: 8px;
-        }
-
-        .info-card p {
-            font-size: 0.85rem;
-            color: #ddd;
-            margin: 4px 0;
-        }
-
-        /* AL-MUNTASREEN SECTION */
         .muntasreen-card {
             background: linear-gradient(145deg, rgba(35, 20, 50, 0.9), rgba(15, 10, 25, 0.9));
             border: 1.5px solid #ffd700;
@@ -411,7 +396,8 @@
         }
 
         .muntasreen-card h3 {
-            color: #ffe4b5;
+            color: #ffd700;
+            font-size: 1.05rem;
             margin-bottom: 12px;
         }
 
@@ -424,15 +410,13 @@
 
         .muntasreen-item {
             background: linear-gradient(135deg, rgba(255, 215, 0, 0.12), rgba(255, 255, 255, 0.03));
-            padding: 8px 6px;
+            padding: 8px 7px;
             border-radius: 8px;
             border-left: 3px solid #ffd700;
             color: #fff8dc;
-            font-size: 0.78rem;
+            font-size: 0.75rem;
             font-weight: 500;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
+            line-height: 1.35;
             display: flex;
             align-items: center;
         }
@@ -442,61 +426,20 @@
             color: #ffd700;
             margin-right: 5px;
             font-size: 0.7rem;
+            flex-shrink: 0;
         }
 
-        /* KIDS SECTION */
-        .kids-container {
-            margin: 22px 0;
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-
-        .kids-box {
-            background: linear-gradient(135deg, rgba(255, 215, 0, 0.12), rgba(255, 105, 180, 0.12));
-            border: 1.5px dashed #ffd700;
-            border-radius: 14px;
-            padding: 14px 10px;
-        }
-
-        .kids-box-2 {
-            background: linear-gradient(135deg, rgba(0, 255, 204, 0.12), rgba(186, 85, 211, 0.15));
-            border-color: #00ffcc;
-        }
-
-        .kids-header {
-            font-size: 0.88rem;
-            font-weight: 600;
+        .biradari-note {
+            margin-top: 12px;
+            padding: 8px 10px;
+            border-radius: 10px;
+            background: rgba(255, 215, 0, 0.08);
+            border: 1px dashed rgba(255, 215, 0, 0.5);
             color: #ffe4b5;
-            margin-bottom: 10px;
+            font-size: 0.82rem;
+            font-weight: 600;
         }
 
-        .kids-names {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 8px;
-        }
-
-        .kid-badge {
-            display: inline-block;
-            padding: 6px 14px;
-            background: rgba(255, 255, 255, 0.15);
-            border-radius: 20px;
-            border: 1px solid #ffd700;
-            color: #ffffff !important;
-            font-size: 0.88rem;
-            font-weight: 700;
-            text-shadow: 0 0 5px rgba(255, 215, 0, 0.8);
-            box-shadow: 0 2px 8px rgba(0,0,0,0.4);
-        }
-
-        .kids-box-2 .kid-badge {
-            border-color: #00ffcc;
-            text-shadow: 0 0 5px rgba(0, 255, 204, 0.8);
-        }
-
-        /* VENUE SECTION */
         .venue-card {
             background: linear-gradient(135deg, rgba(30, 20, 45, 0.95), rgba(18, 12, 28, 0.95));
             border: 1.5px solid #ffd700;
@@ -514,16 +457,16 @@
         }
 
         .venue-name {
-            font-size: 1.4rem;
+            font-size: 1.35rem;
             font-weight: 700;
             color: #ffffff;
-            margin: 6px 0 2px 0;
+            margin: 6px 0 4px 0;
         }
 
         .venue-address {
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             color: #ffe4b5;
-            margin-bottom: 12px;
+            margin-bottom: 14px;
         }
 
         .map-btn {
@@ -538,154 +481,16 @@
             font-size: 0.85rem;
             font-weight: 700;
         }
-
-        /* AD CARD */
-        .ad-card {
-            margin-top: 25px;
-            padding: 18px 12px;
-            background: linear-gradient(145deg, #0d0d0d, #1a1508);
-            border-radius: 14px;
-            border: 2px solid #ffd700;
-            box-shadow: 0 0 15px rgba(255, 215, 0, 0.25);
-        }
-
-        .ad-title {
-            font-size: 0.82rem;
-            color: #ffd700;
-            font-weight: 600;
-        }
-
-        .animated-shop-name {
-            font-size: 1.5rem;
-            font-weight: 800;
-            margin: 6px 0 8px 0;
-            background: linear-gradient(90deg, #ff4500, #ffd700, #00ffcc, #ffd700, #ff4500);
-            background-size: 300% auto;
-            color: transparent;
-            -webkit-background-clip: text;
-            background-clip: text;
-            animation: shineText 4s linear infinite;
-        }
-
-        .shop-items-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 8px;
-            margin: 12px 0 16px 0;
-        }
-
-        .shop-item {
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 215, 0, 0.3);
-            border-radius: 8px;
-            padding: 8px 6px;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            text-align: left;
-        }
-
-        .item-icon {
-            font-size: 1.1rem;
-            background: rgba(0, 0, 0, 0.4);
-            width: 30px;
-            height: 30px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border: 1px solid #ffd700;
-        }
-
-        .item-text {
-            font-size: 0.8rem;
-            color: #fff8dc;
-            font-weight: 600;
-        }
-
-        .ad-address {
-            font-size: 0.85rem;
-            color: #ffe4b5;
-            margin-bottom: 12px;
-        }
-
-        .ad-btn-group {
-            display: flex;
-            justify-content: center;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
-
-        .ad-contact {
-            background: #ffd700;
-            color: #000;
-            padding: 8px 14px;
-            border-radius: 20px;
-            font-weight: 700;
-            font-size: 0.78rem;
-            text-decoration: none;
-            font-family: 'Poppins', sans-serif;
-        }
-
-        .ad-location {
-            background: transparent;
-            color: #ffd700;
-            border: 1px solid #ffd700;
-            padding: 8px 14px;
-            border-radius: 20px;
-            font-weight: 600;
-            font-size: 0.78rem;
-            text-decoration: none;
-        }
-
-        /* BOTTOM SPECIAL NAMES CARD */
-        .bottom-names-card {
-            background: linear-gradient(135deg, rgba(255, 215, 0, 0.1), rgba(186, 85, 211, 0.15));
-            border: 1.5px solid #ffd700;
-            border-radius: 14px;
-            padding: 16px 12px;
-            margin-top: 25px;
-            box-shadow: 0 0 15px rgba(255, 215, 0, 0.2);
-        }
-
-        .bottom-names-title {
-            color: #ffd700;
-            font-size: 1.05rem;
-            font-weight: 700;
-            margin-bottom: 10px;
-        }
-
-        .bottom-names-list {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            align-items: center;
-        }
-
-        .bottom-name-badge {
-            background: rgba(255, 255, 255, 0.08);
-            border: 1px solid rgba(255, 215, 0, 0.5);
-            padding: 8px 16px;
-            border-radius: 25px;
-            color: #fff8dc;
-            font-size: 0.95rem;
-            font-weight: 600;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
-            display: inline-block;
-            width: 100%;
-            max-width: 320px;
-        }
     </style>
 </head>
 <body>
 
-    <!-- ANIMATED INTRO OVERLAY SCREEN -->
     <div id="introOverlay">
         <div class="envelope-card">
             <div class="intro-bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
             <div class="intro-title">💌 दावत-ए-निकाह 💌</div>
             <p style="color: #ccc; font-size: 0.9rem;">शादी का निमंत्रण</p>
-            <div class="intro-names">उजमा & जाकेर</div>
+            <div class="intro-names">नेहा & सैफोद्दीन</div>
             <p style="color: #ffd700; font-size: 0.85rem;">आपको तहे दिल से आमंत्रित किया जाता है</p>
             <button class="open-btn" onclick="openInvitation()">✉️ निमंत्रण पत्र खोलें</button>
         </div>
@@ -704,44 +509,45 @@
     </audio>
 
     <div class="wrapper">
-        <div class="bismillah">अल्लाह के नामसे जो निहायत मेहरबान और बडा रहेम करनेवाला है।</div>
+        <div class="bismillah">अल्लाह के नाम से जो निहायत मेहरबान और बड़ा रहम करने वाला है।</div>
         
-        <div class="greeting">अस्सलामु अलैकुम..... अल्लाह के फ़ज़ल व करम से हमारे यहां</div>
+        <div class="greeting">अस्सलामु अलैकुम, अल्लाह के फ़ज़लो करम से हमारे यहाँ मेरी पोती</div>
 
         <div class="couple">
-            <div class="relation-title">नुरेचष्मी</div>
-            <div class="animated-name">उजमा</div>
-            <div class="relation">(शेख अय्युब कासिमसाब साकीन लातूर इनकी दुख्तर नेक अख्तर)</div>
+            <div class="relation-title">अजीजा</div>
+            <div class="animated-name">नेहा</div>
+            <div class="qual-text">Nursing-ANM</div>
+            <div class="relation">(जनाब शेख सय्यदोद्दीन कादर साहब (सर) साकिन मुरुड, ता.जि. लातूर)</div>
             
-            <div class="and">का अक्द-ए-मसऊद</div>
+            <div class="and">का अक्ट-ए-मसऊद</div>
             
-            <div class="relation-title">नुरेचष्म</div>
-            <div class="animated-name name-zaker">जाकेर</div>
-            <div class="relation">(जनाब सय्यद सादिक इस्माईलसाब साकीन लातूरवाले जनता फर्जद)</div>
+            <div class="relation-title">अजीजम</div>
+            <div class="animated-name name-saif">सैफोद्दीन</div>
+            <div class="qual-text">DAMLT/D.Parmacy</div>
+            <div class="relation">(वल्द मरहूम सय्यद रफीकोद्दीन अज़ीमोद्दीन साहब साकिन सायगांव, ता. अंबाजोगाई, जि.बीड)</div>
         </div>
 
         <p class="invitation-text">
-            के साथ इन्शाअल्लाह होना तय पाया है। लिहाज़ा ईस महेफिले अक्द व तनावले तआम में शिरकत फर्माकर दुल्हा-दुल्हन को दुवाओं से नवाज़े।
+            के साथ इन्शाअल्लाह बतारीख <strong>10 रजब 1448 हि. मु. 20 दिसंबर 2026</strong> बरोज़ इतवार (रवीवार) सुबहा <strong>11:15 बजे</strong> होना तय पाया है। लिहाज़ा महफिले अक्द व तनावले तआम में शिरकत फरमाकर दुल्हा दुल्हन को दुआवों से नवाज़ें।
         </p>
 
         <div class="arjumand-card">
-            <div class="arjumand-title">: आरजुमंद :</div>
-            <div class="arjumand-name">शेख महेबुब कासिमसाब</div>
+            <div class="arjumand-title">-: आरजुमंद :-</div>
+            <div class="arjumand-name">शेख कादर नबी साहब</div>
         </div>
 
-        <!-- SCRATCH CARD -->
         <div class="scratch-section">
-            <div class="scratch-instruction" id="scratchInstruction">✨ तारीख देखने के लिए स्क्रैच करें ✨</div>
-            <div class="scratch-container" id="scratchBox">
+            <div class="scratch-instruction">✨ तारीख देखने के लिए कार्ड स्क्रैच करें ✨</div>
+            <div class="scratch-container">
                 <div class="scratch-reveal-text">
-                    <div class="date-main">11 अक्टोबर 2026 बरोज़ इतवार</div>
-                    <div class="date-sub">बाद नमाज़-ए-मगरीब (शाम 7:10 बजे)</div>
+                    <span class="date-main">रविवार, 20 दिसंबर 2026</span>
+                    <span class="date-sub">10 रजब 1448 हि. | सुबह 11:15 बजे</span>
                 </div>
-                <canvas id="scratchCanvas" width="290" height="75"></canvas>
+                <canvas id="scratchCanvas"></canvas>
             </div>
         </div>
 
-        <div class="timer-title">निकाह का काउंटडाउन</div>
+        <div class="timer-title">⏳ निकाह में बाकी समय ⏳</div>
         <div id="timer">
             <div class="time-box"><span id="days">00</span><label>दिन</label></div>
             <div class="time-box"><span id="hours">00</span><label>घंटे</label></div>
@@ -749,295 +555,151 @@
             <div class="time-box"><span id="seconds">00</span><label>सेकंड</label></div>
         </div>
 
-        <div class="info-card">
-            <h3>: निकाह इन्शा अल्लाह :</h3>
-            <p><strong>तारीख:</strong> 11 अक्टोबर 2026 बरोज़ इतवार (रविवार)</p>
-            <p><strong>वक्त:</strong> बाद नमाज़-ए-मगरीब (शाम 7:10 बजे)</p>
-            <p><strong>इस्लामिक तारीख:</strong> 29 रब्बी-उल-आखर 1448 हि.</p>
-        </div>
-
-        <!-- AL-MUNTASREEN SECTION -->
         <div class="muntasreen-card">
-            <h3>: अलमुंतज़रीन :</h3>
+            <h3>-: अलमुंतज़रीन :-</h3>
             <div class="muntasreen-grid">
-                <div class="muntasreen-item">शेख याकूब कासिमसाब</div>
-                <div class="muntasreen-item">शेख चाँद राजेसाब</div>
-                <div class="muntasreen-item">शेख महेताब कासिमसाब</div>
-                <div class="muntasreen-item">शेख नबी याकूबसाब</div>
-                <div class="muntasreen-item">शेख समीर अय्युबसाब</div>
-                <div class="muntasreen-item">शेख रियाज़ोद्दीन महेबुबसाब</div>
-                <div class="muntasreen-item">शेख वसीम महेबुबसाब</div>
-                <div class="muntasreen-item">शेख आफताब महेताब</div>
+                <div class="muntasreen-item">शेख अब्दुल हमीद मुनीर साहब</div>
+                <div class="muntasreen-item">शेख चाँद क़ादर साहब</div>
+                <div class="muntasreen-item">शेख फरीद मुनीर साहब</div>
+                <div class="muntasreen-item">शेख इरफान अब्दुल हमीद साहब</div>
+                <div class="muntasreen-item">शेख अरबाज़ सय्यदोद्दीन साहब</div>
+                <div class="muntasreen-item">शेख मुस्तईन मुबारक साहब</div>
+                <div class="muntasreen-item">शेख मुजीब शेख रहीम साहब</div>
+                <div class="muntasreen-item">शेख नजीब शेख रहीम साहब</div>
+                <div class="muntasreen-item">शेख तय्यब फरीद साहब</div>
+                <div class="muntasreen-item">शेख जुनेद चाँद साहब</div>
             </div>
+            <div class="biradari-note">तमाम शेख बिरादरी और दोस्त अहेबाब</div>
         </div>
 
-        <!-- KIDS SECTION -->
-        <div class="kids-container">
-            <div class="kids-box">
-                <div class="kids-header">🎈 <span>बुवा की शादी में जरूर आना:</span> 🧸</div>
-                <div class="kids-names">
-                    <span class="kid-badge">✨ अर्श</span>
-                    <span class="kid-badge">🌸 हनिया</span>
-                </div>
-            </div>
-
-            <div class="kids-box kids-box-2">
-                <div class="kids-header">🌟 <span>अँटी की शादी में जरूर आना...!</span> 🍭</div>
-                <div class="kids-names">
-                    <span class="kid-badge">👦 सोहेल</span>
-                    <span class="kid-badge">🌟 मो. मुख्तदीर</span>
-                    <span class="kid-badge">👑 नजिया</span>
-                    <span class="kid-badge">🚀 मो. फैज़</span>
-                    <span class="kid-badge">💖 कुलसुम</span>
-                </div>
-            </div>
-        </div>
-
-        <!-- VENUE SECTION -->
         <div class="venue-card">
-            <div class="venue-title">: मुकाम-ए-अक्द :</div>
-            <div class="venue-name">🏛️ जैतून फंक्शन हॉल</div>
-            <div class="venue-address">रिंग रोड, लातूर</div>
-            <a href="https://maps.google.com/?q=Zaitun+Function+Hall+Latur" target="_blank" class="map-btn">📍 हॉल का लोकेशन देखें</a>
-        </div>
-
-        <!-- SPONSORED AD CARD 1 -->
-        <div class="ad-card">
-            <div class="ad-title">: फर्म :</div>
-            <div class="animated-shop-name">अर्श पान शॉप</div>
-            <div class="ad-address">📍 मेन बस स्टँड लातूर</div>
-            
-            <div class="shop-items-grid">
-                <div class="shop-item">
-                    <div class="item-icon">🍃</div>
-                    <div class="item-text">मसाला पान</div>
-                </div>
-                <div class="shop-item">
-                    <div class="item-icon">🍫</div>
-                    <div class="item-text">चॉकलेट पान</div>
-                </div>
-                <div class="shop-item">
-                    <div class="item-icon">✨</div>
-                    <div class="item-text">डिस्को सुपारी</div>
-                </div>
-                <div class="shop-item">
-                    <div class="item-icon">🥤</div>
-                    <div class="item-text">कोल्ड्रिंक्स</div>
-                </div>
-            </div>
-
-            <div class="ad-btn-group">
-                <a href="tel:8999698989" class="ad-contact">📞 कॉल करें: 8999698989</a>
-                <a href="https://maps.google.com/?q=Arsh+Pan+Shop+Main+Bus+Stand+Latur" target="_blank" class="ad-location">📍 लोकेशन देखें</a>
-            </div>
-        </div>
-
-        <!-- SPONSORED AD CARD 2 -->
-        <div class="ad-card" style="border-color: #00ffcc; box-shadow: 0 0 15px rgba(0, 255, 204, 0.25);">
-            <div class="ad-title" style="color: #00ffcc;">: फर्म :</div>
-            <div class="animated-shop-name" style="background: linear-gradient(90deg, #00ffcc, #ffd700, #ff007f, #00ffcc); -webkit-background-clip: text; background-clip: text;">न्यू आय कॅफे & मल्टीसर्व्हिसेस</div>
-            
-            <div class="ad-address">📍 अंबाजोगाई रोड, लातूर</div>
-
-            <div class="ad-btn-group">
-                <a href="tel:9595229594" class="ad-contact" style="background: #00ffcc; color: #000;">📞 मो. : 9595229594</a>
-                <a href="https://maps.app.goo.gl/npAhi8GUix7cxjwx7?g_st=ac" target="_blank" class="ad-location" style="border-color: #00ffcc; color: #00ffcc;">📍 लोकेशन देखें</a>
-            </div>
-        </div>
-
-        <!-- BOTTOM SPECIAL NAMES SECTION -->
-        <div class="bottom-names-card">
-            <div class="bottom-names-title">✨ आपका इस्तक़बाल करते हैं ✨</div>
-            <div class="bottom-names-list">
-                <div class="bottom-name-badge">🌟 जैद नूर शेख</div>
-                <div class="bottom-name-badge">🌟 समीर (नवाज)मनोद्दीन सय्यद</div>
-            </div>
+            <div class="venue-title">📍 मुकामे अक्द 📍</div>
+            <div class="venue-name">खलील फंक्शन हॉल</div>
+            <div class="venue-address">दीपज्योती नगर, एम.आय.डी.सी. रोड, लातूर</div>
+            <a href="https://maps.google.com/?q=Khalil+Function+Hall+MIDC+Road+Latur" target="_blank" class="map-btn">📍 गूगल मैप देखें</a>
         </div>
 
     </div>
 
     <script>
-        // OPEN INVITATION ANIMATION & AUDIO
-        function openInvitation() {
-            const overlay = document.getElementById('introOverlay');
-            overlay.classList.add('fade-out');
+        const canvas = document.getElementById('bgCanvas');
+        const ctx = canvas.getContext('2d');
+        let width = canvas.width = window.innerWidth;
+        let height = canvas.height = window.innerHeight;
 
-            // Play Music automatically after click
-            const music = document.getElementById('bgMusic');
-            music.play().then(() => {
-                document.getElementById('musicIcon').textContent = '⏸';
-                document.getElementById('musicText').textContent = 'बंद करें';
-            }).catch(err => console.log(err));
+        window.addEventListener('resize', () => {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        });
 
-            // Celebration Confetti
-            if (window.confetti) {
-                confetti({
-                    particleCount: 120,
-                    spread: 80,
-                    origin: { y: 0.5 }
-                });
-            }
+        const particles = [];
+        for (let i = 0; i < 40; i++) {
+            particles.push({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                radius: Math.random() * 2 + 1,
+                speedY: Math.random() * 0.5 + 0.2,
+                opacity: Math.random() * 0.5 + 0.3
+            });
         }
 
-        // SCRATCH CARD
-        const sCanvas = document.getElementById('scratchCanvas');
-        const sCtx = sCanvas.getContext('2d');
-        const scratchBox = document.getElementById('scratchBox');
-        const scratchInstruction = document.getElementById('scratchInstruction');
-        let isScratching = false;
-        let isAlreadyRevealed = false;
+        function animateBg() {
+            ctx.clearRect(0, 0, width, height);
+            particles.forEach(p => {
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(255, 215, 0, ${p.opacity})`;
+                ctx.fill();
+                p.y -= p.speedY;
+                if (p.y < 0) p.y = height;
+            });
+            requestAnimationFrame(animateBg);
+        }
+        animateBg();
 
-        function initScratchCard() {
-            sCtx.fillStyle = '#d4af37';
-            sCtx.fillRect(0, 0, sCanvas.width, sCanvas.height);
-            sCtx.fillStyle = '#000000';
-            sCtx.font = 'bold 14px "Tiro Devanagari Hindi", sans-serif';
+        const scratchCanvas = document.getElementById('scratchCanvas');
+        const sCtx = scratchCanvas.getContext('2d');
+        const container = scratchCanvas.parentElement;
+
+        function initScratch() {
+            scratchCanvas.width = container.offsetWidth;
+            scratchCanvas.height = container.offsetHeight;
+            sCtx.fillStyle = '#c0c0c0';
+            sCtx.fillRect(0, 0, scratchCanvas.width, scratchCanvas.height);
+            sCtx.fillStyle = '#333';
+            sCtx.font = 'bold 14px Poppins, sans-serif';
             sCtx.textAlign = 'center';
-            sCtx.fillText('यहाँ स्क्रैच करें ✍️', sCanvas.width / 2, sCanvas.height / 2 + 5);
+            sCtx.fillText('यहाँ स्क्रैच करें', scratchCanvas.width / 2, scratchCanvas.height / 2 + 5);
         }
-        initScratchCard();
+        initScratch();
 
-        function checkScratchPercentage() {
-            if (isAlreadyRevealed) return;
-            const imageData = sCtx.getImageData(0, 0, sCanvas.width, sCanvas.height);
-            const pixels = imageData.data;
-            let transparentPixels = 0;
-
-            for (let i = 3; i < pixels.length; i += 4) {
-                if (pixels[i] === 0) transparentPixels++;
-            }
-
-            const percentage = (transparentPixels / (pixels.length / 4)) * 100;
-            if (percentage > 40) {
-                isAlreadyRevealed = true;
-                sCanvas.style.opacity = '0';
-                setTimeout(() => sCanvas.style.display = 'none', 500);
-                scratchBox.classList.add('revealed');
-                scratchInstruction.innerHTML = '🎉 तारीख दिख गई! 🎉';
-                if (window.confetti) {
-                    confetti({ particleCount: 100, spread: 70, origin: { y: 0.6 } });
-                }
-            }
-        }
-
+        let isDrawing = false;
         function scratch(e) {
-            if (!isScratching || isAlreadyRevealed) return;
-            const rect = sCanvas.getBoundingClientRect();
-            const x = (e.clientX || (e.touches && e.touches[0].clientX)) - rect.left;
-            const y = (e.clientY || (e.touches && e.touches[0].clientY)) - rect.top;
+            if (!isDrawing) return;
+            const rect = scratchCanvas.getBoundingClientRect();
+            const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+            const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+            const x = clientX - rect.left;
+            const y = clientY - rect.top;
 
             sCtx.globalCompositeOperation = 'destination-out';
             sCtx.beginPath();
-            sCtx.arc(x, y, 18, 0, Math.PI * 2);
+            sCtx.arc(x, y, 20, 0, Math.PI * 2);
             sCtx.fill();
-
-            checkScratchPercentage();
         }
 
-        sCanvas.addEventListener('mousedown', (e) => { isScratching = true; scratch(e); });
-        sCanvas.addEventListener('mousemove', scratch);
-        sCanvas.addEventListener('mouseup', () => { isScratching = false; });
-        sCanvas.addEventListener('mouseleave', () => { isScratching = false; });
+        scratchCanvas.addEventListener('mousedown', () => isDrawing = true);
+        scratchCanvas.addEventListener('mouseup', () => isDrawing = false);
+        scratchCanvas.addEventListener('mousemove', scratch);
 
-        sCanvas.addEventListener('touchstart', (e) => { isScratching = true; scratch(e); });
-        sCanvas.addEventListener('touchmove', scratch);
-        sCanvas.addEventListener('touchend', () => { isScratching = false; });
+        scratchCanvas.addEventListener('touchstart', () => isDrawing = true);
+        scratchCanvas.addEventListener('touchend', () => isDrawing = false);
+        scratchCanvas.addEventListener('touchmove', scratch);
 
-        // CANVAS PARTICLES
-        const canvas = document.getElementById('bgCanvas');
-        const ctx = canvas.getContext('2d');
-        let particlesArray = [];
+        const bgMusic = document.getElementById('bgMusic');
+        const musicToggle = document.getElementById('musicToggle');
+        const musicIcon = document.getElementById('musicIcon');
+        const musicText = document.getElementById('musicText');
 
-        function resizeCanvas() {
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
-        }
-        window.addEventListener('resize', resizeCanvas);
-        resizeCanvas();
-
-        class Particle {
-            constructor() {
-                this.x = Math.random() * canvas.width;
-                this.y = Math.random() * canvas.height;
-                this.size = Math.random() * 3 + 1;
-                this.speedY = Math.random() * 0.8 + 0.2;
-                this.speedX = (Math.random() - 0.5) * 0.4;
-                this.opacity = Math.random() * 0.7 + 0.3;
-                this.color = `rgba(255, 215, 0, ${this.opacity})`;
-            }
-            update() {
-                this.y -= this.speedY;
-                this.x += this.speedX;
-                if (this.y < 0) {
-                    this.y = canvas.height;
-                    this.x = Math.random() * canvas.width;
-                }
-            }
-            draw() {
-                ctx.beginPath();
-                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-                ctx.fillStyle = this.color;
-                ctx.fill();
-            }
-        }
-
-        function initParticles() {
-            particlesArray = [];
-            for (let i = 0; i < 50; i++) {
-                particlesArray.push(new Particle());
-            }
-        }
-        initParticles();
-
-        function animateParticles() {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            for (let i = 0; i < particlesArray.length; i++) {
-                particlesArray[i].update();
-                particlesArray[i].draw();
-            }
-            requestAnimationFrame(animateParticles);
-        }
-        animateParticles();
-
-        // MUSIC TOGGLE
-        const music = document.getElementById('bgMusic');
-        const musicBtn = document.getElementById('musicToggle');
-        musicBtn.addEventListener('click', () => {
-            if (music.paused) {
-                music.play().then(() => {
-                    document.getElementById('musicIcon').textContent = '⏸';
-                    document.getElementById('musicText').textContent = 'बंद करें';
-                });
+        function toggleMusic() {
+            if (bgMusic.paused) {
+                bgMusic.play();
+                musicIcon.innerText = '🔊';
+                musicText.innerText = 'म्यूजिक बंद करें';
             } else {
-                music.pause();
-                document.getElementById('musicIcon').textContent = '🎵';
-                document.getElementById('musicText').textContent = 'म्यूजिक बजाएं';
+                bgMusic.pause();
+                musicIcon.innerText = '🎵';
+                musicText.innerText = 'म्यूजिक बजाएं';
             }
-        });
-
-        // COUNTDOWN
-        const targetDate = new Date(2026, 9, 11, 19, 10, 0).getTime();
-        function updateTimer() {
-            const now = new Date().getTime();
-            const difference = targetDate - now;
-
-            if (difference <= 0) {
-                document.getElementById("timer").innerHTML = "<b style='color:#ffd700;'>शुभ घड़ी आ गई है!</b>";
-                return;
-            }
-
-            const days = Math.floor(difference / (1000 * 60 * 60 * 24));
-            const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-            const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
-            const seconds = Math.floor((difference % (1000 * 60)) / 1000);
-
-            document.getElementById("days").innerText = days < 10 ? "0" + days : days;
-            document.getElementById("hours").innerText = hours < 10 ? "0" + hours : hours;
-            document.getElementById("minutes").innerText = minutes < 10 ? "0" + minutes : minutes;
-            document.getElementById("seconds").innerText = seconds < 10 ? "0" + seconds : seconds;
         }
-        updateTimer();
-        setInterval(updateTimer, 1000);
+        musicToggle.addEventListener('click', toggleMusic);
+
+        function openInvitation() {
+            document.getElementById('introOverlay').classList.add('fade-out');
+            bgMusic.play().then(() => {
+                musicIcon.innerText = '🔊';
+                musicText.innerText = 'म्यूजिक बंद करें';
+            }).catch(() => {});
+            
+            confetti({
+                particleCount: 100,
+                spread: 70,
+                origin: { y: 0.6 }
+            });
+        }
+
+        const eventDate = new Date('December 20, 2026 11:15:00').getTime();
+        setInterval(() => {
+            const now = new Date().getTime();
+            const diff = eventDate - now;
+
+            if (diff > 0) {
+                document.getElementById('days').innerText = Math.floor(diff / (1000 * 60 * 60 * 24));
+                document.getElementById('hours').innerText = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                document.getElementById('minutes').innerText = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                document.getElementById('seconds').innerText = Math.floor((diff % (1000 * 60)) / 1000);
+            }
+        }, 1000);
     </script>
 </body>
 </html>
