@@ -145,6 +145,48 @@
             pointer-events: none;
         }
 
+        /* FLOWER SHOWER OVERLAY */
+        #flowerContainer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 950;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .falling-flower {
+            position: absolute;
+            top: -50px;
+            user-select: none;
+            pointer-events: none;
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.45));
+            animation: flowerFall linear forwards;
+        }
+
+        @keyframes flowerFall {
+            0% {
+                transform: translateY(0) translateX(0) rotate(0deg) scale(0.85);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            50% {
+                transform: translateY(52vh) translateX(var(--sway)) rotate(180deg) scale(1);
+                opacity: 1;
+            }
+            88% {
+                opacity: 0.95;
+            }
+            100% {
+                transform: translateY(112vh) translateX(calc(var(--sway) * -0.7)) rotate(360deg) scale(0.95);
+                opacity: 0;
+            }
+        }
+
         .music-btn-container {
             position: fixed;
             bottom: 20px;
@@ -342,7 +384,6 @@
             overflow: hidden;
         }
 
-        /* Light sweep highlight bar */
         .scratch-reveal-text::after {
             content: "";
             position: absolute;
@@ -656,6 +697,7 @@
     </div>
 
     <canvas id="bgCanvas"></canvas>
+    <div id="flowerContainer"></div>
 
     <div class="music-btn-container">
         <button class="music-btn" id="musicToggle">
@@ -796,6 +838,42 @@
         }
         animateBg();
 
+        // FLOWER SHOWER ON SCRATCH REVEAL
+        const flowerContainer = document.getElementById('flowerContainer');
+        const flowerIcons = ['🌸', '🌹', '🌺', '🌼', '🌷', '💐', '✨'];
+
+        function spawnSingleFlower() {
+            const flower = document.createElement('span');
+            flower.className = 'falling-flower';
+            flower.textContent = flowerIcons[Math.floor(Math.random() * flowerIcons.length)];
+            flower.style.left = (Math.random() * 96) + 'vw';
+            flower.style.fontSize = (Math.random() * 14 + 18) + 'px';
+            flower.style.setProperty('--sway', (Math.random() * 90 - 45) + 'px');
+            const duration = Math.random() * 2.5 + 3.5;
+            flower.style.animationDuration = duration + 's';
+            flowerContainer.appendChild(flower);
+
+            setTimeout(() => {
+                flower.remove();
+            }, duration * 1000 + 200);
+        }
+
+        function startFlowerShower() {
+            // Burst of flowers across the whole screen
+            for (let i = 0; i < 38; i++) {
+                setTimeout(spawnSingleFlower, i * 110);
+            }
+            // Confetti sparkle burst
+            if (typeof confetti === 'function') {
+                confetti({
+                    particleCount: 70,
+                    spread: 80,
+                    origin: { y: 0.55 },
+                    colors: ['#ffd700', '#ff69b4', '#ff4d6d', '#fff3b0']
+                });
+            }
+        }
+
         const scratchCanvas = document.getElementById('scratchCanvas');
         const scratchBox = document.getElementById('scratchBox');
         const sCtx = scratchCanvas.getContext('2d');
@@ -832,6 +910,7 @@
                 isHighlighted = true;
                 scratchCanvas.classList.add('fade-scratch');
                 scratchBox.classList.add('revealed-glow');
+                startFlowerShower();
             }
         }
 
