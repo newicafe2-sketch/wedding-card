@@ -440,6 +440,35 @@
             font-weight: 600;
         }
 
+        /* KULSUM SPECIAL BADGE */
+        .kulsum-box {
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.14), rgba(255, 105, 180, 0.14));
+            border: 1.5px dashed #ffd700;
+            border-radius: 14px;
+            padding: 14px 12px;
+            margin: 20px 0;
+        }
+
+        .kulsum-header {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #ffe4b5;
+            margin-bottom: 8px;
+        }
+
+        .kulsum-badge {
+            display: inline-block;
+            padding: 6px 18px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 20px;
+            border: 1px solid #ffd700;
+            color: #ffffff;
+            font-size: 0.95rem;
+            font-weight: 700;
+            text-shadow: 0 0 6px rgba(255, 215, 0, 0.8);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+        }
+
         .venue-card {
             background: linear-gradient(135deg, rgba(30, 20, 45, 0.95), rgba(18, 12, 28, 0.95));
             border: 1.5px solid #ffd700;
@@ -481,6 +510,71 @@
             font-size: 0.85rem;
             font-weight: 700;
         }
+
+        /* FIRM CARD */
+        .firm-card {
+            margin-top: 25px;
+            padding: 18px 12px;
+            background: linear-gradient(145deg, #0d0d0d, #1a1508);
+            border-radius: 14px;
+            border: 2px solid #ffd700;
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.25);
+        }
+
+        .firm-label {
+            font-size: 0.85rem;
+            color: #ffd700;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .animated-firm-name {
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin: 6px 0 12px 0;
+            background: linear-gradient(90deg, #ff4500, #ffd700, #00ffcc, #ffd700, #ff4500);
+            background-size: 300% auto;
+            color: transparent;
+            -webkit-background-clip: text;
+            background-clip: text;
+            animation: shineText 4s linear infinite;
+        }
+
+        .partners-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin: 10px 0 14px 0;
+        }
+
+        .partner-box {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 215, 0, 0.35);
+            border-radius: 10px;
+            padding: 8px 10px;
+        }
+
+        .partner-name {
+            font-size: 0.9rem;
+            color: #fff8dc;
+            font-weight: 700;
+        }
+
+        .partner-phone {
+            display: inline-block;
+            margin-top: 4px;
+            color: #ffd700;
+            text-decoration: none;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .firm-address {
+            font-size: 0.85rem;
+            color: #ffe4b5;
+            margin-top: 6px;
+        }
     </style>
 </head>
 <body>
@@ -519,7 +613,7 @@
             <div class="qual-text">Nursing-ANM</div>
             <div class="relation">(जनाब शेख सय्यदोद्दीन कादर साहब (सर) साकिन मुरुड, ता.जि. लातूर)</div>
             
-            <div class="and">का अक्ट-ए-मसऊद</div>
+            <div class="and">का अक्द-ए-मसऊद</div>
             
             <div class="relation-title">अजीजम</div>
             <div class="animated-name name-saif">सैफोद्दीन</div>
@@ -572,11 +666,32 @@
             <div class="biradari-note">तमाम शेख बिरादरी और दोस्त अहेबाब</div>
         </div>
 
+        <div class="kulsum-box">
+            <div class="kulsum-header">🎈 बुवा के शादी मे जरून आना 🎈</div>
+            <span class="kulsum-badge">कुलसुम</span>
+        </div>
+
         <div class="venue-card">
             <div class="venue-title">📍 मुकामे अक्द 📍</div>
             <div class="venue-name">खलील फंक्शन हॉल</div>
             <div class="venue-address">दीपज्योती नगर, एम.आय.डी.सी. रोड, लातूर</div>
             <a href="https://maps.google.com/?q=Khalil+Function+Hall+MIDC+Road+Latur" target="_blank" class="map-btn">📍 गूगल मैप देखें</a>
+        </div>
+
+        <div class="firm-card">
+            <div class="firm-label">फर्म</div>
+            <div class="animated-firm-name">ए. एस. डेव्हलपर्स</div>
+            <div class="partners-list">
+                <div class="partner-box">
+                    <div class="partner-name">शेख मूदस्सर अहेमदसाब</div>
+                    <a href="tel:7020931235" class="partner-phone">📞 7020931235</a>
+                </div>
+                <div class="partner-box">
+                    <div class="partner-name">शेख शाहनवाज अहेमदसाब</div>
+                    <a href="tel:9175589925" class="partner-phone">📞 9175589925</a>
+                </div>
+            </div>
+            <div class="firm-address">📍 पटेल चौक, लातूर</div>
         </div>
 
     </div>
